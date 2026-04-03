@@ -257,9 +257,7 @@ Format:
     return clean_json(result)
 
 
-# =========================
 #  SCALING
-# =========================
 def get_scaling(architecture):
 
     prompt = PromptTemplate.from_template("""

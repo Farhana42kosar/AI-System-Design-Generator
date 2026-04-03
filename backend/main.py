@@ -30,17 +30,4 @@ def design_system(query: Query):
             "message":str(e)
         }
 
-    # try:
-    #     cleaned = result.strip()
-
-    #     if cleaned.startswith("```"):
-    #         cleaned = cleaned.replace("```json", "").replace("```", "").strip()
-
-    #     parsed = json.loads(cleaned)
-    #     return parsed
-
-    # except Exception as e:
-    #     return {
-    #         "error": str(e),
-    #         "raw_output": result
-    #     }
+    

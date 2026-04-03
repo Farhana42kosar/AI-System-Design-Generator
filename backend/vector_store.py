@@ -2,17 +2,15 @@ from langchain_community.vectorstores import FAISS
 from langchain_community.embeddings import HuggingFaceEmbeddings
 import os
 
-# 🔥 Embedding model (FREE)
+#  Embedding model 
 embedding_model = HuggingFaceEmbeddings(
     model_name="sentence-transformers/all-MiniLM-L6-v2"
 )
 
-# 🔥 Path to save DB
+#  Path to save DB
 DB_PATH = "faiss_index"
 
-# =========================
-# 🔥 LOAD OR CREATE DB
-# =========================
+#  LOAD OR CREATE DB
 if os.path.exists(DB_PATH):
     vector_db = FAISS.load_local(DB_PATH, embedding_model, allow_dangerous_deserialization=True)
 else:
@@ -27,9 +25,7 @@ else:
     vector_db.save_local(DB_PATH)
 
 
-# =========================
-# 🔍 RETRIEVE FUNCTION
-# =========================
+#  RETRIEVE FUNCTION
 def retrieve_context(query):
     docs = vector_db.similarity_search(query, k=2)
     
@@ -38,14 +34,12 @@ def retrieve_context(query):
     return "\n".join([doc.page_content for doc in docs])
 
 
-# =========================
-# 💾 ADD NEW DATA (AUTO LEARNING)
-# =========================
+#  ADD NEW DATA 
 def add_to_vector_db(text):
     if not text.strip():
         return
 
     vector_db.add_texts([text])
-    vector_db.save_local(DB_PATH)  # 🔥 persist data
+    vector_db.save_local(DB_PATH)  
 
-    print("✅ Added to Vector DB")
+    print(" Added to Vector DB")
