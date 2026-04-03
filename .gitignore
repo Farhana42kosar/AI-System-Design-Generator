@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+venv/
+.env/
+.env.*
+
+.env
+
+*.log
+
+.streamlit/
+.vscode/
+.idea/
+
+.DS_Store
+Thumbs.db
+
+faiss_index/
+*.tmp
+*.bak
+.cache/

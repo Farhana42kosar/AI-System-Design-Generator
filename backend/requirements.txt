@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+streamlit
+requests
+python-dotenv
+
+langchain
+langchain-core
+langchain-community
+langchain-openai
+
+faiss-cpu
+sentence-transformers
+
+pydantic
